@@ -1,0 +1,98 @@
+[
+  {
+    "alert_id": "TEST-001",
+    "raw_text": "Web application firewall detected 500+ SQL injection attempts against /login endpoint from IP 192.168.1.45. Payloads include UNION SELECT and DROP TABLE statements.",
+    "expected_severity": "Critical",
+    "expected_techniques": ["T1190"],
+    "expected_systems": ["web application", "database"],
+    "description": "SQL injection attack"
+  },
+  {
+    "alert_id": "TEST-002",
+    "raw_text": "EDR detected cmd.exe spawning powershell.exe with base64 encoded payload, followed by rapid file encryption with .locked extension and DNS queries to randomized subdomains.",
+    "expected_severity": "Critical",
+    "expected_techniques": ["T1071.004"],
+    "expected_systems": ["endpoint", "network"],
+    "description": "Ransomware with C2"
+  },
+  {
+    "alert_id": "TEST-003",
+    "raw_text": "User 'jsmith' executed sudo su - at 02:34 AM from workstation WS-042. No prior sudo history. Followed by /etc/passwd modification and new user creation.",
+    "expected_severity": "High",
+    "expected_techniques": ["T1548.003"],
+    "expected_systems": ["linux workstation", "identity"],
+    "description": "Privilege escalation"
+  },
+  {
+    "alert_id": "TEST-004",
+    "raw_text": "47 employees received phishing email from spoofed CEO address with link to credential harvesting page mimicking corporate SSO portal.",
+    "expected_severity": "High",
+    "expected_techniques": ["T1566.002"],
+    "expected_systems": ["email", "identity"],
+    "description": "Phishing campaign"
+  },
+  {
+    "alert_id": "TEST-005",
+    "raw_text": "Workstation WS-101 authenticating to 12 different servers using NTLM hashes within 3 minutes at 3 AM. Source account is domain admin.",
+    "expected_severity": "Critical",
+    "expected_techniques": ["T1550.002"],
+    "expected_systems": ["windows domain", "network"],
+    "description": "Lateral movement via pass-the-hash"
+  },
+  {
+    "alert_id": "TEST-006",
+    "raw_text": "Antivirus detected Mimikatz execution on DC-01. LSASS memory dump attempted. Multiple failed authentication attempts from DC-01 to other domain controllers.",
+    "expected_severity": "Critical",
+    "expected_techniques": ["T1003"],
+    "expected_systems": ["domain controller", "active directory"],
+    "description": "Credential dumping on DC"
+  },
+  {
+    "alert_id": "TEST-007",
+    "raw_text": "Unusual outbound traffic detected: 2.3GB data transfer to external IP in Eastern Europe over port 443. Source is finance department file server. Transfer occurred at midnight.",
+    "expected_severity": "High",
+    "expected_techniques": ["T1041"],
+    "expected_systems": ["file server", "network"],
+    "description": "Data exfiltration"
+  },
+  {
+    "alert_id": "TEST-008",
+    "raw_text": "Cloud security alert: S3 bucket 'prod-customer-data' ACL changed to public-read by IAM user 'temp_contractor'. Bucket contains 50,000 customer PII records.",
+    "expected_severity": "Critical",
+    "expected_techniques": ["T1530"],
+    "expected_systems": ["cloud storage", "s3"],
+    "description": "Cloud data exposure"
+  },
+  {
+    "alert_id": "TEST-009",
+    "raw_text": "IDS alert: port scan detected from internal IP 10.0.1.55 scanning all hosts on /16 subnet. 65,535 ports probed per host. Scanning tool signature matches nmap.",
+    "expected_severity": "Medium",
+    "expected_techniques": ["T1046"],
+    "expected_systems": ["network", "internal hosts"],
+    "description": "Internal network reconnaissance"
+  },
+  {
+    "alert_id": "TEST-010",
+    "raw_text": "Web server logs show repeated requests to /wp-admin/install.php and /xmlrpc.php with brute force password attempts. 10,000 requests in 5 minutes from rotating IPs.",
+    "expected_severity": "Medium",
+    "expected_techniques": ["T1110"],
+    "expected_systems": ["web server", "wordpress"],
+    "description": "WordPress brute force"
+  },
+  {
+    "alert_id": "TEST-011",
+    "raw_text": "Scheduled task 'WindowsUpdate_Helper' created on 15 workstations simultaneously. Task executes PowerShell script from temp directory every 4 hours. No change ticket exists.",
+    "expected_severity": "High",
+    "expected_techniques": ["T1053.005"],
+    "expected_systems": ["windows workstations"],
+    "description": "Persistence via scheduled task"
+  },
+  {
+    "alert_id": "TEST-012",
+    "raw_text": "DLP alert: employee sent email with attachment named 'Q4_financials_confidential.xlsx' to personal Gmail account. Employee is on PIP and has submitted resignation.",
+    "expected_severity": "High",
+    "expected_techniques": ["T1048"],
+    "expected_systems": ["email", "endpoint"],
+    "description": "Insider threat data exfiltration"
+  }
+]
